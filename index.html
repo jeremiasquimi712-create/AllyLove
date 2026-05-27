@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ally - Venus</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#000;
+    color:white;
+    overflow:hidden;
+}
+
+/* Fondo */
+
+.fondo{
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.8)),
+    url("Allyy.jpeg") center/cover no-repeat;
+    filter:blur(18px) brightness(0.55);
+    transform:scale(1.1);
+    z-index:-2;
+}
+
+/* Glow */
+
+.glow{
+    position:fixed;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    filter:blur(120px);
+    top:-100px;
+    right:-100px;
+    z-index:-1;
+}
+
+/* Layout */
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT */
+
+.left{
+    width:32%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+/* Card */
+
+.player-card{
+    width:100%;
+    max-width:320px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:24px;
+    backdrop-filter:blur(20px);
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.35),
+    inset 0 0 1px rgba(255,255,255,0.2);
+}
+
+/* Cover */
+
+.cover{
+    width:100%;
+    max-width:260px;
+    display:block;
+    margin:auto;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.45);
+}
+
+/* Info */
+
+.info{
+    text-align:center;
+    margin-top:22px;
+}
+
+.titulo{
+    font-size:26px;
+    font-weight:700;
+}
+
+.artista{
+    margin-top:4px;
+    font-size:14px;
+    color:rgba(255,255,255,0.7);
+}
+
+/* Tiempo */
+
+.time{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:rgba(255,255,255,0.55);
+}
+
+/* Barra */
+
+input[type="range"]{
+    width:100%;
+    margin-top:10px;
+    appearance:none;
+    height:5px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.12);
+    overflow:hidden;
+}
+
+input[type="range"]::-webkit-slider-thumb{
+    appearance:none;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:-400px 0 0 400px #1DB954;
+    cursor:pointer;
+}
+
+/* Controls */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin-top:25px;
+}
+
+.control-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.25s;
+}
+
+.control-btn:hover{
+    transform:scale(1.08);
+    background:rgba(255,255,255,0.14);
+}
+
+.play-btn{
+    width:58px;
+    height:58px;
+    border:none;
+    border-radius:50%;
+    background:#1DB954;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.25s;
+    box-shadow:0 8px 22px rgba(29,185,84,0.35);
+}
+
+.play-btn:hover{
+    transform:scale(1.08);
+    background:#1ed760;
+}
+
+/* RIGHT */
+
+.right{
+    width:68%;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:65px;
+    scroll-behavior:smooth;
+}
+
+/* Scroll */
+
+.right::-webkit-scrollbar{
+    width:7px;
+}
+
+.right::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,0.12);
+    border-radius:20px;
+}
+
+/* Lyrics */
+
+.lyrics-title{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:35px;
+}
+
+.linea{
+    font-size:26px;
+    font-weight:500;
+    margin:22px 0;
+    color:white;
+    line-height:1.7;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    body{
+        overflow:auto;
+    }
+
+    .container{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .left,
+    .right{
+        width:100%;
+        height:auto;
+    }
+
+    .right{
+        padding:35px 25px 120px;
+    }
+
+    .lyrics-title{
+        font-size:30px;
+    }
+
+    .linea{
+        font-size:21px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="fondo"></div>
+<div class="glow"></div>
+
+<div class="container">
+
+    <!-- PLAYER -->
+
+    <div class="left">
+
+        <div class="player-card">
+
+            <img src="Allyy.jpeg" class="cover">
+
+            <div class="info">
+
+                <div class="titulo">
+                    Venus
+                </div>
+
+                <div class="artista">
+                    Zoé
+                </div>
+
+            </div>
+
+            <audio id="audio">
+                <source src="cancion.mp3" type="audio/mpeg">
+            </audio>
+
+            <div class="time">
+
+                <span id="actual">0:00</span>
+                <span id="duracion">0:00</span>
+
+            </div>
+
+            <input type="range" id="barra" value="0">
+
+            <div class="controls">
+
+                <button class="control-btn">
+                    ⏮
+                </button>
+
+                <button class="play-btn" onclick="toggle()" id="btn">
+                    ▶
+                </button>
+
+                <button class="control-btn">
+                    ⏭
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LETRA -->
+
+    <div class="right">
+
+        <div class="lyrics-title">
+            Letra
+        </div>
+
+        <div class="linea">
+            Sintonízame, dame un sorbo de tu alma
+        </div>
+
+        <div class="linea">
+            De tu suavidad, de ese vértigo en tu calma
+        </div>
+
+        <div class="linea">
+            antes de que sea muy tarde
+        </div>
+
+        <div class="linea">
+            amárrame con besos
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Intoxícame
+        </div>
+
+        <div class="linea">
+            con tus caricias mojadas
+        </div>
+
+        <div class="linea">
+            antes de que sea muy tarde
+        </div>
+
+        <div class="linea">
+            embárrame de espuma
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Vienes como el mar
+        </div>
+
+        <div class="linea">
+            envuelta en un ciclo
+        </div>
+
+        <div class="linea">
+            como una Venus te apareces
+        </div>
+
+        <div class="linea">
+            me hundiré en tus olas
+        </div>
+
+        <div class="linea">
+            y que lleve la corriente
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Intoxícame
+        </div>
+
+        <div class="linea">
+            con tus caricias mojadas
+        </div>
+
+        <div class="linea">
+            antes de que sea muy tarde
+        </div>
+
+        <div class="linea">
+            embárrame de espuma, oh no, oh no
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Vienes como el mar, vuelta en un ciclo
+        </div>
+         
+        <div class="linea">
+            Vienes y te vas, como una Venus te apareces
+        </div>
+            
+        <div class="linea">
+            Me hundiré en tus olas
+        </div>
+
+            <div class="linea">
+            Y que nos lleve la corriente
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Será porque te amo
+        </div>
+
+
+        <div class="linea">
+            será porque es así
+        </div>
+
+        <div class="linea">
+            sé que no es real
+        </div>
+
+        <div class="linea">
+            y nadie es propiedad
+        </div>
+
+        <div class="linea">
+            pero te siento mía
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Sólo porque te quiero
+        </div>
+
+        <div class="linea">
+            sólo porque es así
+        </div>
+
+        <div class="linea">
+            sé que no es real
+        </div>
+
+        <div class="linea">
+            y no me perteneces
+        </div>
+
+        <div class="linea">
+            pero te siento mía
+        </div>
+
+        <div class="linea">🎵</div>
+
+        <div class="linea">
+            Gracias por estar, gracias por aguantar
+            </div>
+
+        <div class="linea">
+            Prometo estar a tu lado hasta a el fin
+        </div>
+
+        <div class="linea">
+            Te voy a cuidar como tú lo haces por mí
+         </div>
+         
+        <div class="linea">
+            Como tú lo haces por mí
+        </div>
+
+</div>
+
+<script>
+
+const audio = document.getElementById("audio");
+const barra = document.getElementById("barra");
+const btn = document.getElementById("btn");
+const actual = document.getElementById("actual");
+const duracion = document.getElementById("duracion");
+
+/* PLAY / PAUSE */
+
+function toggle(){
+
+    if(audio.paused){
+
+        audio.play();
+        btn.innerHTML = "⏸";
+
+    }else{
+
+        audio.pause();
+        btn.innerHTML = "▶";
+    }
+}
+
+/* FORMATO TIEMPO */
+
+function formatTime(segundos){
+
+    if(isNaN(segundos)) return "0:00";
+
+    const mins = Math.floor(segundos / 60);
+    const secs = Math.floor(segundos % 60);
+
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+/* ACTUALIZAR */
+
+audio.ontimeupdate = () => {
+
+    barra.max = audio.duration;
+
+    barra.value = audio.currentTime;
+
+    actual.innerHTML = formatTime(audio.currentTime);
+
+    duracion.innerHTML = formatTime(audio.duration);
+};
+
+/* MOVER BARRA */
+
+barra.oninput = () => {
+
+    audio.currentTime = barra.value;
+};
+
+</script>
+
+</body>
+</html>
